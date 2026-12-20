@@ -5,7 +5,7 @@ import unittest
 
 from hexaprism import bounded, choose
 from hexaprism.bounded import Centre
-from hexaprism.choices import LETTERS, View
+from hexaprism.choices import LETTERS, View, softmax
 
 
 class EngineTests(unittest.TestCase):
@@ -86,6 +86,13 @@ class EngineTests(unittest.TestCase):
                 x = fn(lambda q, v: [3.0, 1.0, 0.0, 0.0], "q", order)
                 self.assertEqual(x.answer, "A")
                 self.assertTrue(x.tied)
+
+    def test_softmax_permutation_invariance(self):
+        for logits in ((3.0, 1.0, 0.0, 0.0), (0.0, -36.8, -36.8, -790.0)):
+            expected = softmax(logits)
+            for order in itertools.permutations(range(len(logits))):
+                rotated = softmax(tuple(logits[i] for i in order))
+                self.assertEqual(rotated, tuple(expected[i] for i in order))
 
     def test_bad_inputs(self):
         for opts in ([], ["1"], ["1", " 1 "], ["", "x"], "AB", list("123456789")):

@@ -166,12 +166,14 @@ def analyze(records, key):
 def main(folder):
     folder = Path(folder)
     lock = load(folder / "lock.json")
-    # Only the historical run used the two archived files. Fresh runs
+    # Only the historical run used the archived files. Fresh runs
     # are checked against the current collector and scoring backend.
     archived = lock == load(ROOT / "runs" / "lock.json")
     for s, h in lock.items():
         path = ROOT / s
-        if archived and s in ("collect.py", "../src/hexaprism/gguf.py"):
+        if archived and s in (
+            "collect.py", "../src/hexaprism/gguf.py", "../src/hexaprism/choices.py"
+        ):
             path = ROOT / "frozen" / path.name
         assert sha(path) == h, s
     assert sha(ROOT / "split.json") == load(ROOT / "plan.json")["sampleSHA"]

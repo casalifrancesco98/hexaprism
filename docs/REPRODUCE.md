@@ -68,6 +68,8 @@ The first invocation uses a deterministic fixture. The second runs a live reques
 
 ## Archive provenance
 
-Version 1.0 is the public package. Identifiers such as 4.2 in the immutable plans and research filenames refer to the earlier laboratory protocol. The frozen collector and scorer in `research/frozen/` are evidence for the original run. Their original hashes are checked against `research/runs/lock.json`. Use the live scripts for new collections. They request the original Italian prompt explicitly. The current CLI uses English by default. The profile IDs were migrated for the public release without changing the model digests, coefficient values or training keys.
+Version 1.0 is the public package. Identifiers such as 4.2 in the immutable plans and research filenames refer to the earlier laboratory protocol. The frozen collector, scorer and choice functions in `research/frozen/` preserve the original run. The audit checks their hashes against `research/runs/lock.json` and replays the saved scores with the current package. The public package uses `math.fsum` for the softmax denominator to preserve ties across option permutations on Python 3.10.
+
+Use the live scripts for new collections. They request the original Italian prompt explicitly. The current CLI uses English by default. The profile IDs were migrated for the public release without changing the model digests, coefficient values or training keys.
 
 The internal study keeps the original measured values, experimental source files covered by its freeze, paper trail and Italian benchmark inputs. A few diagnostic strings in that preserved source use the original language. English names in the derived comparison table and refreshed distribution hashes belong to the public edition. The package does not include base models, external credentials or the full MMMLU text.

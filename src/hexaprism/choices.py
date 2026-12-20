@@ -57,7 +57,9 @@ def validate(question, options):
 def softmax(z):
     peak = max(z)
     p = [math.exp(x - peak) for x in z]
-    return tuple(x / sum(p) for x in p)
+    # Rotating identical logits must not turn a tie into a positional preference.
+    total = math.fsum(p)
+    return tuple(x / total for x in p)
 
 
 def one_view(scorer, question, opts, shift):
