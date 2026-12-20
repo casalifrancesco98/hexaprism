@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hexaprism 1.0 · Local model results</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 24px;max-width:1180px;background:#081521;color:#ecf4fd;font:15px/1.53 system-ui,sans-serif;--mint:#60ebcd;--sky:#91bef7;--gold:#ffca81;--muted:#aec3d9;--line:#29465e}
+header,nav,.line,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.brand{font-weight:750;color:white;letter-spacing:.15em;font-size:16px}.brand strong,.mint,small{color:var(--mint)}small{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:650}
+h1,h2,h3,p{margin:0 0 11px}h1{font-size:clamp(32px,4.2vw,50px);letter-spacing:-.045em;line-height:1.13;margin:10px 0 16px}
+h2{font-size:21px;letter-spacing:-.02em}h3{font-size:16px;margin-top:12px}p,footer{color:var(--muted);max-width:880px}
+.intro{margin:35px 0 24px}.notice{border-left:3px solid var(--gold);background:#192d3d;color:#ffe0ac;border-radius:4px;padding:13px 15px;margin-bottom:17px}
+nav{justify-content:flex-start;gap:8px;margin:12px 0 18px}button{background:#12273b;border:1px solid var(--line);border-radius:11px;color:#d4e4f7;font:600 14px system-ui;padding:11px 15px;cursor:pointer}button[aria-pressed=true],button:hover{border-color:var(--mint);background:#113d3d;color:var(--mint)}
+.grid,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
+article,.card{background:#102438;border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}article{margin-bottom:16px}
+.card b{font-size:33px;display:block;margin:6px 0;color:var(--mint);letter-spacing:-.04em}.card:first-child b{color:var(--sky)}.card:last-child b{color:var(--gold)}
+.fine,.card span{font-size:13px;color:var(--muted)}.fine{margin-top:14px}.line{margin:12px 0 5px}
+.track{height:11px;border-radius:8px;background:#284159}.track i{display:block;height:100%;border-radius:8px;background:var(--mint)}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{padding:11px 8px;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:var(--muted)}.selected{background:#133a40;color:var(--mint)}.box{background:#081726;padding:15px;border-radius:10px;margin-top:14px;line-height:1.6}p:last-child{margin-bottom:0}footer{padding:8px 0 26px;font-size:13px}
+@media(max-width:760px){.grid,.cards{grid-template-columns:1fr;gap:0}.card{margin-bottom:9px;padding:14px 16px}.card b{float:right;margin:0 0 4px 10px;font-size:24px}.card span{display:block}body{padding:0 14px;font-size:14px}article{padding:16px}nav button{flex:1;padding:9px 5px;font-size:12px}header{font-size:12px}}
+</style>
+<header><div class="brand"><svg width="32" height="36" viewBox="0 0 40 44" fill="none" stroke="#69ebc9" stroke-width="1.7"><path d="M20 2 37 12V32L20 42 3 32V12Z M20 2V22L3 12 M20 22 37 12 M3 32 20 22 37 32 M20 22V42"/><circle cx="20" cy="22" r="4" fill="#ffc079"/></svg>HEXAPRISM <strong>1.0</strong></div>EXPERIMENTAL RESULTS · 20 DEC 2026</header>
+<main><div class="intro"><small>Three models · Two families · CPU</small>
+<h1>When can we stop early?</h1>
+<p>We presented each question in four orders. Every option appeared in every position. The central decision step realigns scores by content and can stop once the remaining calls cannot change the winner.</p></div>
+<div class="notice" id="verdict"></div>
+<small>Explore a model</small>
+<nav><button data-key="q15">Qwen2.5 1.5B</button><button data-key="q05">Qwen2.5 0.5B</button><button data-key="smol">SmolLM2 360M</button></nav>
+<div class="cards">
+<div class="card"><b id="baseline"></b>Single pass<span id="baseN"></span></div>
+<div class="card"><b id="balanced"></b>Mean logits<span id="balN"></span></div>
+<div class="card"><b id="saved"></b>Calls avoided<span id="saveN"></span></div></div>
+<div class="grid"><article><h2>Accuracy on 320 questions</h2><div id="acc"></div>
+<div id="delta" class="box"></div><p class="fine">The primary comparison uses mean logits on Qwen 1.5B. The remaining analyses are exploratory.</p></article>
+<article><h2>Early stopping</h2><div id="cost"></div><div class="box" id="equal"></div>
+<p class="fine">The stopping rule sums probabilities or votes. Mean logits use a different calculation. For identical observed scores, early stopping preserves the full ensemble’s choice. That choice may still be wrong.</p></article></div>
+<article><h2 id="modelTitle"></h2><div class="scroll"><table><thead><tr><th>Method</th><th>First set</th><th>Replication</th><th>Gains</th><th>Losses</th><th>Calls</th><th>Estimated ms</th></tr></thead><tbody id="matrix"></tbody></table></div><p class="fine">Each set contains 160 questions. Gains and losses compare against a single pass. Estimated times sum the required calls with prefix reuse. Simulated votes use the highest recorded logit for each order.</p></article>
+<div class="grid"><article><h2>Predicting correctness</h2><p>The Brier score measures the error of probability estimates. Lower is better. Each method was calibrated on 60 separate examples.</p><div class="scroll"><table><thead><tr><th>Method</th><th>Raw</th><th>Calibrated</th><th>Constant</th></tr></thead><tbody id="cal"></tbody></table></div><p id="threshold" class="fine"></p></article>
+<article><h2>Two different comparisons</h2><p>One call is the speed baseline. Early stopping saves work relative to all four passes.</p><div class="box" id="meaning"></div><p class="fine">Every model saw the same 320 short Italian questions with four options from ten MMMLU subjects.</p></article></div>
+<small>Additional experiments · Recorded data</small>
+<article style="margin-top:12px"><h2>Separate timing study on Qwen 1.5B</h2><p>Each of 20 questions was run three ways. Instructions were cached. Times include processing the question and selecting a letter.</p><div id="time"></div><p id="ci" class="fine"></p></article>
+<article><h2>Synthetic service logs</h2><p>Qwen 0.5B ran via Ollama. Of 96 final records, 64 have a verifiable active code and 32 need review. The same independent rule checks both model prompts.</p><div class="scroll"><table><thead><tr><th>Method</th><th>Correct</th><th>Wrong accepts</th><th>Review</th><th>Calls</th></tr></thead><tbody id="fields"></tbody></table></div><p class="fine">The log format was specified in advance. Explicit rules can solve this task directly. Free text and real documents need separate evaluation.</p></article>
+<article><h2>Inside the package</h2><p>The portable library includes a local lab, a command line interface, optional profiles and reproducible tests. The six-branch intervention is in research/internal. This self-contained page makes no network requests.</p></article>
+</main><footer>Hexaprism 1.0 · Interactive report · Data and methods in the repository</footer>
+<script>
+const db=__RUN__,S=db.summary,T=db.timing;
+const $=id=>document.getElementById(id),put=(id,val)=>$(id).textContent=val;
+const fmt=(x,n=1)=>Number(x).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=(x,n=1)=>fmt(100*x,n)+'%',signed=(x,n=2)=>(x>0?'+':'')+fmt(x,n);
+const bar=(label,ratio,val,color='var(--mint)')=>'<div class="line"><span>'+label+'</span><b>'+val+'</b></div><div class="track"><i style="width:'+100*ratio+'%;background:'+color+'"></i></div>';
+const row=(values,k='')=>'<tr class="'+k+'">'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const names={single:'Single pass',balanced:'Mean logits',adaptive:'Two or four passes',probability:'Mean probability',bounded:'Early stopping',vote:'Simulated vote',vote_fast:'Vote with early stop'};
+const q=S.q15.methods;
+put('verdict',(S.primary_pass?'Primary criterion met. ':'The primary test did not establish an accuracy gain. ')+'On Qwen 1.5B, mean logits gave '+q.balanced.hits+' correct answers versus '+q.single.hits+' on the first pass.');
+function show(key){
+ const r=S[key],v=r.methods,b=v.balanced,s=v.single,f=v.bounded;
+ for(const e of document.querySelectorAll('nav button'))e.setAttribute('aria-pressed',e.dataset.key===key);
+ put('modelTitle',document.querySelector('[data-key='+key+']').textContent+' · All methods');
+ put('baseline',pct(s.accuracy,2));put('balanced',pct(b.accuracy,2));put('saved',pct(r.saved/1280));
+ put('baseN',s.hits+' correct out of 320');put('balN',b.hits+' correct out of 320');put('saveN',r.saved+' of 1,280 across four orders');
+ $('acc').innerHTML=['single','balanced','adaptive','bounded'].map(k=>bar(names[k],v[k].accuracy,v[k].hits+' / 320',k==='single'?'var(--sky)':'var(--mint)')).join('');
+ put('delta','Mean logits vs single pass. Difference of '+signed(b.delta_pp)+' percentage points. The 95% interval runs from '+signed(b.ci_pp[0])+' to '+signed(b.ci_pp[1])+'. McNemar p = '+fmt(b.p,4)+'.');
+ $('cost').innerHTML=['single','probability','bounded'].map(k=>bar(names[k],v[k].calls/1280,fmt(v[k].calls,0),k==='single'?'var(--sky)':k==='bounded'?'var(--gold)':'var(--mint)')).join('');
+ put('equal','Full and early decisions agreed on '+(320-r.mismatches)+' of 320 questions. Early stopping applied to '+f.stopped+' questions.');
+ $('matrix').innerHTML=Object.entries(names).map(([m,n])=>{let a=v[m];return row([n,...a.halves,a.gains,a.losses,fmt(a.calls,0),fmt(a.mean_ms)],m==='bounded'?'selected':'')}).join('');
+ $('cal').innerHTML=['single','balanced','adaptive'].map(k=>row([names[k],fmt(v[k].raw_brier,4),fmt(v[k].cal_brier,4),fmt(v[k].constant_brier,4)])).join('');
+ put('threshold','At a 70% calibrated single-pass threshold, '+(s.selected?s.selected_hits+' of '+s.selected+' selected answers were correct. Coverage was '+pct(s.selected/320)+'.':'no answers met the threshold.'));
+ put('meaning','Early stopping averaged '+fmt(f.calls/320,2)+' calls per question. Mean probability produced a net change of '+signed(f.hits-s.hits,0)+' correct answers relative to the first pass. Effects vary by model.');
+}
+document.querySelectorAll('nav button').forEach(el=>el.onclick=()=>show(el.dataset.key));show('q15');
+$('time').innerHTML=[['Single pass',T.single],['Four passes',T.full],['Early stopping',T.bounded]].map(([n,t],i)=>bar(n,t/Math.max(T.single,T.full,T.bounded),fmt(t)+' ms',['var(--sky)','var(--mint)','var(--gold)'][i])).join('');
+put('ci','Mean change in time relative to all four passes was '+signed(T.delta_pct)+'%. The 95% interval runs from '+signed(T.ci_pct[0])+'% to '+signed(T.ci_pct[1])+'%. The separate full and early runs disagreed on '+T.mismatches+' questions.');
+$('fields').innerHTML=[['rules','Explicit rules'],['verbose','Full record and check'],['focused','Matching line and check']].map(([k,n])=>{let v=db.extraction.focused[k];return row([n,v.correct,v.wrong,v.review,v.calls])}).join('');
+</script></html>

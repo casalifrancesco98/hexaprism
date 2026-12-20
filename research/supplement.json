@@ -1,0 +1,6 @@
+{
+  "name": "Exploratory follow-ups during collection, prior to reading test outcomes",
+  "method": "Compare full mean softmax probabilities with early bound, paired on the same recorded views. Strict lead > remaining plus floating point guard. Each missing alternative can contribute at most one. Stopping is relative to the 4-view probability ensemble, not to the full mean-logit primary or single baseline. No performance guarantee on factual accuracy.",
+  "tests": "Check every prefix decision against full decision. Fixed direct timing sample first item per subject in each held group on q15, alternating order. Test one pass, bounded and full. Check CLI on direct OpenAI-compatible and Ollama transports. Record exact agreement differences, elapsed means and uncertainty. Any variation with cold or warm cache is reported.",
+  "extra": "Synthetic document extraction is exploratory. Same model, one JSON field in text containing distractors. Compare one attempt, one pass checked, feedback retry, deterministic heuristics. Record abstentions, wrong accepted answers and total separately."
+}

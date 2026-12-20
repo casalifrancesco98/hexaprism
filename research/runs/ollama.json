@@ -1,0 +1,1 @@
+{"adapter": "ollama", "model": "hexaprism-q05", "votes": [1, 1, 1], "winner": "Roma", "choice_correct": true, "extraction": {"value": "CM-1708", "line": 2}, "extraction_correct": true, "attempts": 1}

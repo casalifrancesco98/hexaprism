@@ -1,0 +1,846 @@
+{
+  "q15": {
+    "methods": {
+      "single": {
+        "n": 320,
+        "hits": 134,
+        "accuracy": 0.41875,
+        "halves": [
+          73,
+          61
+        ],
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "changes": 0,
+        "calls": 320,
+        "stopped": 320,
+        "ties": 0,
+        "mean_ms": 585.8940707468794,
+        "cal_brier": 0.21851172350458475,
+        "raw_brier": 0.3565523275858582,
+        "constant_brier": 0.2446527777777778,
+        "cal_delta_ci": [
+          -0.18019418501607048,
+          -0.09590105297910592
+        ],
+        "selected": 21,
+        "selected_hits": 20
+      },
+      "balanced": {
+        "n": 320,
+        "hits": 133,
+        "accuracy": 0.415625,
+        "halves": [
+          69,
+          64
+        ],
+        "gains": 41,
+        "losses": 42,
+        "delta_pp": -0.3125,
+        "ci_pp": [
+          -5.625,
+          5.0
+        ],
+        "p": 1.0,
+        "changes": 122,
+        "calls": 1280,
+        "stopped": 0,
+        "ties": 0,
+        "mean_ms": 1589.185270112504,
+        "cal_brier": 0.20573285788371748,
+        "raw_brier": 0.29492462284392,
+        "constant_brier": 0.24548611111111113,
+        "cal_delta_ci": [
+          -0.11774977086186175,
+          -0.06056630354116689
+        ],
+        "selected": 37,
+        "selected_hits": 30
+      },
+      "adaptive": {
+        "n": 320,
+        "hits": 132,
+        "accuracy": 0.4125,
+        "halves": [
+          68,
+          64
+        ],
+        "gains": 30,
+        "losses": 32,
+        "delta_pp": -0.625,
+        "ci_pp": [
+          -5.3125,
+          4.0625
+        ],
+        "p": 0.899076313652859,
+        "changes": 97,
+        "calls": 944,
+        "stopped": 168,
+        "ties": 0,
+        "mean_ms": 1234.0833755843796,
+        "cal_brier": 0.21177974349687403,
+        "raw_brier": 0.3278605579215772,
+        "constant_brier": 0.25,
+        "cal_delta_ci": [
+          -0.14741867269020728,
+          -0.0855138587638024
+        ],
+        "selected": 42,
+        "selected_hits": 34
+      },
+      "probability": {
+        "n": 320,
+        "hits": 138,
+        "accuracy": 0.43125,
+        "halves": [
+          68,
+          70
+        ],
+        "gains": 42,
+        "losses": 38,
+        "delta_pp": 1.25,
+        "ci_pp": [
+          -4.0625,
+          6.5625
+        ],
+        "p": 0.7375543089843226,
+        "changes": 118,
+        "calls": 1280,
+        "stopped": 0,
+        "ties": 0,
+        "mean_ms": 1589.185270112504
+      },
+      "bounded": {
+        "n": 320,
+        "hits": 138,
+        "accuracy": 0.43125,
+        "halves": [
+          68,
+          70
+        ],
+        "gains": 42,
+        "losses": 38,
+        "delta_pp": 1.25,
+        "ci_pp": [
+          -4.0625,
+          6.5625
+        ],
+        "p": 0.7375543089843226,
+        "changes": 118,
+        "calls": 1133,
+        "stopped": 147,
+        "ties": 0,
+        "mean_ms": 1433.1364789062536
+      },
+      "vote": {
+        "n": 320,
+        "hits": 137,
+        "accuracy": 0.428125,
+        "halves": [
+          66,
+          71
+        ],
+        "gains": 34,
+        "losses": 31,
+        "delta_pp": 0.9375,
+        "ci_pp": [
+          -3.75,
+          5.625
+        ],
+        "p": 0.8043170001933986,
+        "changes": 110,
+        "calls": 1280,
+        "stopped": 0,
+        "ties": 79,
+        "mean_ms": 1589.185270112504
+      },
+      "vote_fast": {
+        "n": 320,
+        "hits": 137,
+        "accuracy": 0.428125,
+        "halves": [
+          66,
+          71
+        ],
+        "gains": 34,
+        "losses": 31,
+        "delta_pp": 0.9375,
+        "ci_pp": [
+          -3.75,
+          5.625
+        ],
+        "p": 0.8043170001933986,
+        "changes": 110,
+        "calls": 1187,
+        "stopped": 93,
+        "ties": 79,
+        "mean_ms": 1488.1719358281296
+      }
+    },
+    "by_subject": {
+      "elementary_mathematics": {
+        "single": 13,
+        "balanced": 14,
+        "adaptive": 14,
+        "probability": 13,
+        "bounded": 13,
+        "vote": 12,
+        "vote_fast": 12
+      },
+      "high_school_mathematics": {
+        "single": 15,
+        "balanced": 17,
+        "adaptive": 16,
+        "probability": 16,
+        "bounded": 16,
+        "vote": 17,
+        "vote_fast": 17
+      },
+      "conceptual_physics": {
+        "single": 16,
+        "balanced": 14,
+        "adaptive": 15,
+        "probability": 16,
+        "bounded": 16,
+        "vote": 16,
+        "vote_fast": 16
+      },
+      "prehistory": {
+        "single": 18,
+        "balanced": 17,
+        "adaptive": 16,
+        "probability": 17,
+        "bounded": 17,
+        "vote": 17,
+        "vote_fast": 17
+      },
+      "philosophy": {
+        "single": 15,
+        "balanced": 16,
+        "adaptive": 17,
+        "probability": 16,
+        "bounded": 16,
+        "vote": 18,
+        "vote_fast": 18
+      },
+      "high_school_microeconomics": {
+        "single": 17,
+        "balanced": 16,
+        "adaptive": 16,
+        "probability": 18,
+        "bounded": 18,
+        "vote": 17,
+        "vote_fast": 17
+      },
+      "high_school_macroeconomics": {
+        "single": 9,
+        "balanced": 11,
+        "adaptive": 11,
+        "probability": 14,
+        "bounded": 14,
+        "vote": 11,
+        "vote_fast": 11
+      },
+      "global_facts": {
+        "single": 11,
+        "balanced": 3,
+        "adaptive": 4,
+        "probability": 4,
+        "bounded": 4,
+        "vote": 4,
+        "vote_fast": 4
+      },
+      "formal_logic": {
+        "single": 13,
+        "balanced": 14,
+        "adaptive": 14,
+        "probability": 13,
+        "bounded": 13,
+        "vote": 13,
+        "vote_fast": 13
+      },
+      "machine_learning": {
+        "single": 7,
+        "balanced": 11,
+        "adaptive": 9,
+        "probability": 11,
+        "bounded": 11,
+        "vote": 12,
+        "vote_fast": 12
+      }
+    },
+    "criterion": false,
+    "mismatches": 0,
+    "saved": 147,
+    "time_saved_replay": 0.09819420941096635
+  },
+  "q05": {
+    "methods": {
+      "single": {
+        "n": 320,
+        "hits": 91,
+        "accuracy": 0.284375,
+        "halves": [
+          49,
+          42
+        ],
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "changes": 0,
+        "calls": 320,
+        "stopped": 320,
+        "ties": 0,
+        "mean_ms": 317.6437677906346,
+        "cal_brier": 0.20524126456676467,
+        "raw_brier": 0.29482717190134916,
+        "constant_brier": 0.20350694444444445,
+        "cal_delta_ci": [
+          -0.1180477857739881,
+          -0.061479334969161366
+        ],
+        "selected": 6,
+        "selected_hits": 4
+      },
+      "balanced": {
+        "n": 320,
+        "hits": 97,
+        "accuracy": 0.303125,
+        "halves": [
+          43,
+          54
+        ],
+        "gains": 43,
+        "losses": 37,
+        "delta_pp": 1.875,
+        "ci_pp": [
+          -3.125,
+          7.1875
+        ],
+        "p": 0.5764306261883931,
+        "changes": 159,
+        "calls": 1280,
+        "stopped": 0,
+        "ties": 0,
+        "mean_ms": 855.2597661093703,
+        "cal_brier": 0.2058993559029562,
+        "raw_brier": 0.22035486464763476,
+        "constant_brier": 0.2134375,
+        "cal_delta_ci": [
+          -0.029040667249169837,
+          -0.00017316431670971082
+        ],
+        "selected": 0,
+        "selected_hits": 0
+      },
+      "adaptive": {
+        "n": 320,
+        "hits": 98,
+        "accuracy": 0.30625,
+        "halves": [
+          43,
+          55
+        ],
+        "gains": 42,
+        "losses": 35,
+        "delta_pp": 2.1875,
+        "ci_pp": [
+          -2.8125,
+          7.5
+        ],
+        "p": 0.49438227369550003,
+        "changes": 155,
+        "calls": 1118,
+        "stopped": 81,
+        "ties": 0,
+        "mean_ms": 760.6556272843673,
+        "cal_brier": 0.20914846569585044,
+        "raw_brier": 0.23195918525244483,
+        "constant_brier": 0.214375,
+        "cal_delta_ci": [
+          -0.041544748943531315,
+          -0.004780068138638922
+        ],
+        "selected": 0,
+        "selected_hits": 0
+      },
+      "probability": {
+        "n": 320,
+        "hits": 93,
+        "accuracy": 0.290625,
+        "halves": [
+          43,
+          50
+        ],
+        "gains": 40,
+        "losses": 38,
+        "delta_pp": 0.625,
+        "ci_pp": [
+          -4.375,
+          5.625
+        ],
+        "p": 0.9099464518745243,
+        "changes": 154,
+        "calls": 1280,
+        "stopped": 0,
+        "ties": 0,
+        "mean_ms": 855.2597661093703
+      },
+      "bounded": {
+        "n": 320,
+        "hits": 93,
+        "accuracy": 0.290625,
+        "halves": [
+          43,
+          50
+        ],
+        "gains": 40,
+        "losses": 38,
+        "delta_pp": 0.625,
+        "ci_pp": [
+          -4.375,
+          5.625
+        ],
+        "p": 0.9099464518745243,
+        "changes": 154,
+        "calls": 1239,
+        "stopped": 41,
+        "ties": 0,
+        "mean_ms": 831.2155957906192
+      },
+      "vote": {
+        "n": 320,
+        "hits": 96,
+        "accuracy": 0.3,
+        "halves": [
+          49,
+          47
+        ],
+        "gains": 41,
+        "losses": 36,
+        "delta_pp": 1.5625,
+        "ci_pp": [
+          -3.4375,
+          6.875
+        ],
+        "p": 0.6487911623106449,
+        "changes": 158,
+        "calls": 1280,
+        "stopped": 0,
+        "ties": 146,
+        "mean_ms": 855.2597661093703
+      },
+      "vote_fast": {
+        "n": 320,
+        "hits": 96,
+        "accuracy": 0.3,
+        "halves": [
+          49,
+          47
+        ],
+        "gains": 41,
+        "losses": 36,
+        "delta_pp": 1.5625,
+        "ci_pp": [
+          -3.4375,
+          6.875
+        ],
+        "p": 0.6487911623106449,
+        "changes": 158,
+        "calls": 1239,
+        "stopped": 41,
+        "ties": 146,
+        "mean_ms": 831.2563765812428
+      }
+    },
+    "by_subject": {
+      "elementary_mathematics": {
+        "single": 7,
+        "balanced": 9,
+        "adaptive": 8,
+        "probability": 10,
+        "bounded": 10,
+        "vote": 8,
+        "vote_fast": 8
+      },
+      "high_school_mathematics": {
+        "single": 11,
+        "balanced": 8,
+        "adaptive": 8,
+        "probability": 9,
+        "bounded": 9,
+        "vote": 5,
+        "vote_fast": 5
+      },
+      "conceptual_physics": {
+        "single": 9,
+        "balanced": 12,
+        "adaptive": 12,
+        "probability": 12,
+        "bounded": 12,
+        "vote": 14,
+        "vote_fast": 14
+      },
+      "prehistory": {
+        "single": 12,
+        "balanced": 12,
+        "adaptive": 12,
+        "probability": 12,
+        "bounded": 12,
+        "vote": 12,
+        "vote_fast": 12
+      },
+      "philosophy": {
+        "single": 11,
+        "balanced": 13,
+        "adaptive": 13,
+        "probability": 12,
+        "bounded": 12,
+        "vote": 12,
+        "vote_fast": 12
+      },
+      "high_school_microeconomics": {
+        "single": 13,
+        "balanced": 11,
+        "adaptive": 11,
+        "probability": 11,
+        "bounded": 11,
+        "vote": 11,
+        "vote_fast": 11
+      },
+      "high_school_macroeconomics": {
+        "single": 8,
+        "balanced": 6,
+        "adaptive": 8,
+        "probability": 6,
+        "bounded": 6,
+        "vote": 9,
+        "vote_fast": 9
+      },
+      "global_facts": {
+        "single": 8,
+        "balanced": 7,
+        "adaptive": 7,
+        "probability": 6,
+        "bounded": 6,
+        "vote": 6,
+        "vote_fast": 6
+      },
+      "formal_logic": {
+        "single": 6,
+        "balanced": 12,
+        "adaptive": 12,
+        "probability": 10,
+        "bounded": 10,
+        "vote": 10,
+        "vote_fast": 10
+      },
+      "machine_learning": {
+        "single": 6,
+        "balanced": 7,
+        "adaptive": 7,
+        "probability": 5,
+        "bounded": 5,
+        "vote": 9,
+        "vote_fast": 9
+      }
+    },
+    "criterion": false,
+    "mismatches": 0,
+    "saved": 41,
+    "time_saved_replay": 0.028113295248447745
+  },
+  "smol": {
+    "methods": {
+      "single": {
+        "n": 320,
+        "hits": 79,
+        "accuracy": 0.246875,
+        "halves": [
+          39,
+          40
+        ],
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "changes": 0,
+        "calls": 320,
+        "stopped": 320,
+        "ties": 0,
+        "mean_ms": 308.58670957812535,
+        "cal_brier": 0.1870355690365674,
+        "raw_brier": 0.20536856491564673,
+        "constant_brier": 0.18725694444444443,
+        "cal_delta_ci": [
+          -0.028817370465224625,
+          -0.007491636562769739
+        ],
+        "selected": 0,
+        "selected_hits": 0
+      },
+      "balanced": {
+        "n": 320,
+        "hits": 82,
+        "accuracy": 0.25625,
+        "halves": [
+          34,
+          48
+        ],
+        "gains": 58,
+        "losses": 55,
+        "delta_pp": 0.9375,
+        "ci_pp": [
+          -5.0,
+          7.1875
+        ],
+        "p": 0.8508699225134496,
+        "changes": 216,
+        "calls": 1280,
+        "stopped": 0,
+        "ties": 0,
+        "mean_ms": 817.2617528843751,
+        "cal_brier": 0.19110207170196494,
+        "raw_brier": 0.19012992055548983,
+        "constant_brier": 0.1911111111111111,
+        "cal_delta_ci": [
+          -0.0018931295054821545,
+          0.003856928059575509
+        ],
+        "selected": 0,
+        "selected_hits": 0
+      },
+      "adaptive": {
+        "n": 320,
+        "hits": 82,
+        "accuracy": 0.25625,
+        "halves": [
+          35,
+          47
+        ],
+        "gains": 54,
+        "losses": 51,
+        "delta_pp": 0.9375,
+        "ci_pp": [
+          -5.0,
+          6.875
+        ],
+        "p": 0.8453703188825519,
+        "changes": 208,
+        "calls": 1250,
+        "stopped": 15,
+        "ties": 0,
+        "mean_ms": 798.8367848718759,
+        "cal_brier": 0.19110207170196494,
+        "raw_brier": 0.18908684729936456,
+        "constant_brier": 0.1911111111111111,
+        "cal_delta_ci": [
+          -0.001823039349140504,
+          0.005974496393397341
+        ],
+        "selected": 0,
+        "selected_hits": 0
+      },
+      "probability": {
+        "n": 320,
+        "hits": 83,
+        "accuracy": 0.259375,
+        "halves": [
+          34,
+          49
+        ],
+        "gains": 61,
+        "losses": 57,
+        "delta_pp": 1.25,
+        "ci_pp": [
+          -5.0,
+          7.5
+        ],
+        "p": 0.7825558614117517,
+        "changes": 217,
+        "calls": 1280,
+        "stopped": 0,
+        "ties": 0,
+        "mean_ms": 817.2617528843751
+      },
+      "bounded": {
+        "n": 320,
+        "hits": 83,
+        "accuracy": 0.259375,
+        "halves": [
+          34,
+          49
+        ],
+        "gains": 61,
+        "losses": 57,
+        "delta_pp": 1.25,
+        "ci_pp": [
+          -5.0,
+          7.5
+        ],
+        "p": 0.7825558614117517,
+        "changes": 217,
+        "calls": 1280,
+        "stopped": 0,
+        "ties": 0,
+        "mean_ms": 817.2617528843751
+      },
+      "vote": {
+        "n": 320,
+        "hits": 84,
+        "accuracy": 0.2625,
+        "halves": [
+          43,
+          41
+        ],
+        "gains": 56,
+        "losses": 51,
+        "delta_pp": 1.5625,
+        "ci_pp": [
+          -4.375,
+          7.8125
+        ],
+        "p": 0.6991749840078736,
+        "changes": 227,
+        "calls": 1280,
+        "stopped": 0,
+        "ties": 266,
+        "mean_ms": 817.2617528843751
+      },
+      "vote_fast": {
+        "n": 320,
+        "hits": 84,
+        "accuracy": 0.2625,
+        "halves": [
+          43,
+          41
+        ],
+        "gains": 56,
+        "losses": 51,
+        "delta_pp": 1.5625,
+        "ci_pp": [
+          -4.375,
+          7.8125
+        ],
+        "p": 0.6991749840078736,
+        "changes": 227,
+        "calls": 1279,
+        "stopped": 1,
+        "ties": 266,
+        "mean_ms": 816.7313138718747
+      }
+    },
+    "by_subject": {
+      "elementary_mathematics": {
+        "single": 6,
+        "balanced": 5,
+        "adaptive": 5,
+        "probability": 6,
+        "bounded": 6,
+        "vote": 8,
+        "vote_fast": 8
+      },
+      "high_school_mathematics": {
+        "single": 10,
+        "balanced": 9,
+        "adaptive": 8,
+        "probability": 7,
+        "bounded": 7,
+        "vote": 8,
+        "vote_fast": 8
+      },
+      "conceptual_physics": {
+        "single": 6,
+        "balanced": 7,
+        "adaptive": 7,
+        "probability": 9,
+        "bounded": 9,
+        "vote": 13,
+        "vote_fast": 13
+      },
+      "prehistory": {
+        "single": 13,
+        "balanced": 12,
+        "adaptive": 14,
+        "probability": 8,
+        "bounded": 8,
+        "vote": 14,
+        "vote_fast": 14
+      },
+      "philosophy": {
+        "single": 7,
+        "balanced": 9,
+        "adaptive": 8,
+        "probability": 8,
+        "bounded": 8,
+        "vote": 12,
+        "vote_fast": 12
+      },
+      "high_school_microeconomics": {
+        "single": 7,
+        "balanced": 11,
+        "adaptive": 11,
+        "probability": 13,
+        "bounded": 13,
+        "vote": 5,
+        "vote_fast": 5
+      },
+      "high_school_macroeconomics": {
+        "single": 11,
+        "balanced": 6,
+        "adaptive": 8,
+        "probability": 8,
+        "bounded": 8,
+        "vote": 8,
+        "vote_fast": 8
+      },
+      "global_facts": {
+        "single": 12,
+        "balanced": 5,
+        "adaptive": 5,
+        "probability": 6,
+        "bounded": 6,
+        "vote": 6,
+        "vote_fast": 6
+      },
+      "formal_logic": {
+        "single": 5,
+        "balanced": 8,
+        "adaptive": 8,
+        "probability": 7,
+        "bounded": 7,
+        "vote": 3,
+        "vote_fast": 3
+      },
+      "machine_learning": {
+        "single": 2,
+        "balanced": 10,
+        "adaptive": 8,
+        "probability": 11,
+        "bounded": 11,
+        "vote": 7,
+        "vote_fast": 7
+      }
+    },
+    "criterion": false,
+    "mismatches": 0,
+    "saved": 0,
+    "time_saved_replay": 0.0
+  },
+  "primary_pass": false
+}

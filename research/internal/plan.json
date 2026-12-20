@@ -1,0 +1,13 @@
+{
+  "name": "Hexaprism 4.2",
+  "language": "it",
+  "model": "Qwen2.5 1.5B Instruct GGUF Q4_K_M • 183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+  "ids_sha256": "6f7357e8f6d76e769c365d8a4574e64dfceae5c55ca8ae83bc481efdcf60754a",
+  "development": "600 fit, including 120 for rotation and routing weights, 360 for learning the gate, 120 for selecting gate parameters, 240 excluded.",
+  "groups": "720 distinct questions, 360 + 360, 12 subjects, 30 per subject per cohort. Same model, corpus and distribution. Frozen across both groups.",
+  "primary": "All 720, paired accuracy difference prism minus base, no abstentions. Positive in each group and two-sided exact McNemar p<0.05 pooled for evidence of improvement. 95% paired bootstrap within subject and cohort.",
+  "controls": "Exploratory: full strength always, first crossing only at full strength, four visits with identity rotation at full strength. Four neutral writes every tenth question.",
+  "confidence": "Logistic recalibration fitted on 480 prior examples, report Brier score and coverage at preselected 70% predicted correctness. Descriptive only.",
+  "timing": "End-to-end after warm-up with fixed system prefix, identical split, no callback vs guarded. First 2 cases per subject per group, order randomized across cases and alternating between arms. Paired bootstrap of total time ratio. Lower upper limit than 1 for evidence of speed-up. Primary condition answers directly without first running the baseline.",
+  "rule": "Freeze before test; do not retune on errors of either cohort."
+}

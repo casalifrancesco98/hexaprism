@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.svg text eol=lf
+*.png binary
+*.npz binary
+
+research/internal/** -text
+research/runs/** -text

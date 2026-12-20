@@ -1,0 +1,107 @@
+{
+  "extraction": {
+    "fields": {
+      "unconditional": {
+        "n": 110,
+        "answerable": 80,
+        "correct": 5,
+        "wrong": 105,
+        "review": 0,
+        "missed": 0,
+        "blocked": 0,
+        "calls": 110
+      },
+      "checked": {
+        "n": 110,
+        "answerable": 80,
+        "correct": 5,
+        "wrong": 0,
+        "review": 105,
+        "missed": 75,
+        "blocked": 30,
+        "calls": 175
+      },
+      "fast": {
+        "n": 110,
+        "answerable": 80,
+        "correct": 45,
+        "wrong": 10,
+        "review": 55,
+        "missed": 35,
+        "blocked": 20,
+        "calls": 75
+      }
+    },
+    "status": {
+      "rules": {
+        "n": 80,
+        "answerable": 48,
+        "correct": 40,
+        "wrong": 0,
+        "review": 40,
+        "missed": 8,
+        "blocked": 32,
+        "calls": 0
+      },
+      "confirmed": {
+        "n": 80,
+        "answerable": 48,
+        "correct": 0,
+        "wrong": 0,
+        "review": 80,
+        "missed": 48,
+        "blocked": 32,
+        "calls": 80
+      }
+    },
+    "focused": {
+      "rules": {
+        "n": 96,
+        "answerable": 64,
+        "correct": 64,
+        "wrong": 0,
+        "review": 32,
+        "missed": 0,
+        "blocked": 32,
+        "calls": 0
+      },
+      "verbose": {
+        "n": 96,
+        "answerable": 64,
+        "correct": 14,
+        "wrong": 0,
+        "review": 82,
+        "missed": 50,
+        "blocked": 32,
+        "calls": 116
+      },
+      "focused": {
+        "n": 96,
+        "answerable": 64,
+        "correct": 36,
+        "wrong": 0,
+        "review": 60,
+        "missed": 28,
+        "blocked": 32,
+        "calls": 120
+      },
+      "truncated": {
+        "verbose": 0,
+        "focused": 11
+      }
+    }
+  },
+  "timing": {
+    "n": 20,
+    "single": 525.5565665500285,
+    "full": 1442.3230529000307,
+    "bounded": 1317.9401568500111,
+    "delta_pct": -8.62378894935687,
+    "ci_pct": [
+      -11.971293946085456,
+      -4.994014710200992
+    ],
+    "mismatches": 0,
+    "skipped": 8
+  }
+}

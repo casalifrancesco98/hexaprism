@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hexaprism · Local lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#071421;color:#eaf1f8;font:16px/1.53 system-ui,sans-serif;max-width:1130px;padding:0 24px;--muted:#a9bdd1;--line:#294157;--mint:#69ebc9}
+header,nav,.row,.pill,.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+.brand{font-size:15px;letter-spacing:.16em;font-weight:800}.brand span,.pill,small{color:var(--mint)}.pill{font-size:13px;border:1px solid #296656;border-radius:20px;padding:6px 12px}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(31px,4vw,47px);letter-spacing:-.04em}h2{font-size:21px}
+p,footer,label{color:var(--muted)}p{max-width:770px}
+main{padding:32px 0}nav{gap:7px;margin:25px 0 16px}
+button,input,textarea,select{border-radius:9px;padding:11px 14px;font:inherit;color:inherit;background:#091724;border:1px solid #405871;max-width:100%}button{cursor:pointer;font-weight:630}input,textarea,select{width:100%}textarea{resize:vertical}button:hover,button:focus-visible,select:hover{border-color:var(--mint)}button:disabled{opacity:.55}
+label{display:block;font-size:14px;margin:14px 0 5px}
+.cards{display:grid;grid-template-columns:1.04fr 1fr;gap:16px}
+article{border:1px solid var(--line);background:#102438;border-radius:18px;padding:22px;min-width:0}
+button[aria-pressed=true]{background:#113f3d;border-color:var(--mint);color:var(--mint)}
+#run{color:#052521;background:var(--mint);border:0;width:100%;margin-top:20px}
+#headline{color:var(--mint);font-size:27px;font-weight:670;margin:16px 0;overflow-wrap:anywhere}
+#votes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0}#votes span{border-radius:11px;padding:11px;background:#1f3a55;font-size:19px;font-weight:600;min-width:48px;text-align:center}#votes .winner{color:var(--mint);background:#11463e}
+#detail,#state{white-space:pre-line;overflow-wrap:anywhere}#out{background:#081726;padding:15px;border-radius:12px;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:#a6ceff}footer{font-size:13px;padding:10px 0 26px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 11px}
+#hint{font-size:13px;margin:10px 0 0}.note{font-size:14px;border-left:2px solid #efb765;padding-left:13px;margin-top:24px}
+@media(max-width:740px){body{padding:0 14px}.cards{grid-template-columns:1fr}article{padding:16px}nav button{flex:1;padding:9px 5px;font-size:13px}header{gap:8px}.pill,.brand{font-size:12px}}
+</style></head>
+<body><header><div class="brand"><svg width="32" height="36" viewBox="0 0 40 44" fill="none" stroke="#69ebc9" stroke-width="1.7"><path d="M20 2 37 12V32L20 42 3 32V12Z M20 2V22L3 12 M20 22 37 12 M3 32 20 22 37 32 M20 22V42"/><circle cx="20" cy="22" r="4" fill="#ffc079"/></svg> HEXAPRISM <span>1.0</span></div><div class="pill">Local session</div></header>
+<main><h1>Test your model</h1><p>Compare answers as options change position, or check a code against its source record.</p>
+<nav><button id="choice" aria-pressed="true">Multiple choice</button><button id="field" aria-pressed="false">Service log</button></nav>
+<div class="cards"><article><div id="panelChoice"><h2>Question and options</h2>
+<label for="question">Question</label><textarea id="question" rows="2">What is the capital of Italy?</textarea>
+<div class="pair"><div><label for="A">A</label><input id="A" value="Turin"></div><div><label for="B">B</label><input id="B" value="Rome"></div><div><label for="C">C</label><input id="C" value="Naples"></div><div><label for="D">D</label><input id="D" value="Bologna"></div></div>
+<label for="strategy">Strategy</label><select id="strategy"><option value="bounded">Stop once the lead is decisive</option><option value="probability">Four orders · mean probability</option><option value="single">One request</option><option value="adaptive">Two orders, two more on disagreement</option><option value="balanced">Four orders · mean logits</option></select>
+<p id="hint">Each chat response counts as one vote. GGUF scoring reads letter logits directly. Avoid choices such as “all of the above”.</p></div>
+<div id="panelField" hidden><h2>Active code</h2><label for="document">One line per device</label><textarea id="document" rows="5">UNIT-41 | active RR-0099
+UNIT-29 | old TL-2001 | current BK-4817</textarea><label for="anchor">Device</label><input id="anchor" value="UNIT-29">
+<label for="policy">Method</label><select id="policy"><option value="rules">Explicit rules only · no model calls</option><option value="confirmed">Model and rule confirmation</option></select>
+<p class="note">Use an identifier, a | separator and a status with a code such as BK-4817. Ambiguous or unsupported lines go to review.</p></div>
+<button id="run">Run test</button></article>
+<article aria-live="polite"><h2>Result</h2><div id="headline">Ready</div><div id="votes"></div><p id="detail">Run the test to see the result and request count.</p><p id="state"></p><details id="raw" hidden><summary>Test data</summary><pre id="out"></pre></details><p class="note">Agreement does not guarantee correctness. A probability estimate appears only when a matching calibration profile is loaded.</p></article></div></main>
+<footer>Hexaprism 1.0 · Interface on 127.0.0.1 · The model server is selected at launch.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let mode='choice';
+function clear(){ $('headline').textContent='Ready'; $('votes').replaceChildren(); $('detail').textContent='Run the test to see the result and request count.'; $('state').textContent='';$('raw').hidden=true;$('out').textContent='' }
+for(const id of ['choice','field'])$(id).onclick=()=>{mode=id;$('choice').setAttribute('aria-pressed',mode==='choice');$('field').setAttribute('aria-pressed',mode==='field');$('panelChoice').hidden=mode!=='choice';$('panelField').hidden=mode==='choice';clear()};
+document.querySelectorAll('input,textarea,select').forEach(el=>el.oninput=clear);
+$('run').onclick=async()=>{
+ clear();
+ const payload=mode==='choice'?{task:mode,question:$('question').value,options:[...'ABCD'].map(id=>$(id).value),strategy:$('strategy').value}:{task:mode,document:$('document').value,anchor:$('anchor').value,policy:$('policy').value};
+ const inputs=document.querySelectorAll('input,textarea,select,button');inputs.forEach(el=>el.disabled=true);
+ $('headline').textContent='Running…';$('detail').textContent='The first request may need to load the model.';
+ try{
+ const res=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json','X-Hexaprism':'__SESSION__'},body:JSON.stringify(payload)});
+ const r=await res.json();if(!res.ok)throw Error(r.error||'Local error');
+ if(mode==='choice'){
+ $('headline').textContent=r.label+' · '+r.answer;
+ for(const v of r.votes){const node=document.createElement('span');node.textContent=v;if(v===r.label)node.className='winner';$('votes').appendChild(node)}
+ $('detail').textContent=r.calls+' requests · '+Math.round(r.model_ms)+' ms of model time. Letters refer to the original option order.';
+ $('state').textContent=(r.tied?'Tie. Check the answer. ':'')+(r.confidence===null?'No calibration profile.':'Estimated probability of correctness '+(r.confidence*100).toFixed(1)+'%.'+(r.review?' Review recommended.':'')+(r.seen_in_fit?' This question was used for calibration.':''));
+ }else{
+ $('headline').textContent=r.accepted?r.value.value:'Review needed';
+ $('detail').textContent=(r.accepted?'Value on line '+r.value.line+'. ':r.failures.join(' '))+' Model calls · '+r.attempts;
+ }
+ $('out').textContent=JSON.stringify(r,null,2);$('raw').hidden=false;
+ }catch(e){$('headline').textContent='Test interrupted';$('detail').textContent=e.message}
+ finally{inputs.forEach(el=>el.disabled=false)}
+};
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+  "position_pairs": 48,
+  "held": 720,
+  "conditions": 5,
+  "choices": 3600,
+  "neutral": 72,
+  "timed_pairs": 48,
+  "rotations": 24,
+  "recorded_centres": 2880,
+  "freeze": "81927d2489db4f5efc9af9ed2beacff7202af63c619c407a1c4383b053e104fb",
+  "records": "cd5f1779f17e374e580ae2857ccc1bd0b380ea1d91dfdf3c2dd5dd66b7cba45c",
+  "source_checked": true
+}

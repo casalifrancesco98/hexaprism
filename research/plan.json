@@ -1,0 +1,9 @@
+{
+  "name": "Hexaprism 4.2 portable",
+  "purpose": "Prospective test of aggregate raw candidate logits over four cyclic orders on new MMMLU IT items",
+  "sampleSHA": "3114be5a02f573405829e169c9287beecdd74f1af7a18c25eec0a6a5604a89ef",
+  "primary": "q15 balanced minus single on test and replication pooled. Full coverage, paired two-sided exact McNemar p<.05 and positive difference in both halves for evidence of gain. Stratified paired bootstrap within subject and half for 95% intervals.",
+  "secondary": "q05 and smol paired descriptive replications. Adaptive uses first two and stops on same answer else uses all four. Text label vote from argmax labels is a proxy. Calibration of max support with a logistic transform on 60 per model per method, Brier on untouched 320 each. No model selection based on held results.",
+  "runtime": "CPU, 6 threads. Timing includes shared prefix caching. Replay cost per strategy sums only calls it uses, excludes model loading and small aggregation cost. Standalone timing supplemental.",
+  "separation": "Exclude 2040 historical items by normalized question. 60 calibration plus 160 test and 160 replication, identical across models. Filter for brevity and some order-dependent language. Not an official leaderboard score."
+}
